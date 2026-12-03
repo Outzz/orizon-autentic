@@ -16,21 +16,21 @@ describe("App routing", () => {
     const matches = matchesFor("/");
 
     expect(matches.at(-1)?.routeId).toBe("/_workspace/");
-    expect(matches.some((match) => match.routeId === "/_authenticated")).toBe(false);
+    expect(matches.map((match) => match.routeId)).not.toContain("/_authenticated");
   });
 
   it("keeps the institutional site public at /site", () => {
     const matches = matchesFor("/site");
 
     expect(matches.at(-1)?.routeId).toBe("/site");
-    expect(matches.some((match) => match.routeId === "/_authenticated")).toBe(false);
+    expect(matches.map((match) => match.routeId)).not.toContain("/_authenticated");
   });
 
   it.each(["/equipe", "/auth", "/reset-password"])("removes the legacy quote and login page %s", (path) => {
     const matches = matchesFor(path);
 
     expect(matches.at(-1)?.routeId).toBe(rootRouteId);
-    expect(matches.some((match) => match.routeId === "/_authenticated")).toBe(false);
+    expect(matches.map((match) => match.routeId)).not.toContain("/_authenticated");
   });
 
   it.each([
@@ -50,6 +50,6 @@ describe("App routing", () => {
     const matches = matchesFor(path);
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
-    expect(matches.some((match) => match.routeId === "/_authenticated")).toBe(false);
+    expect(matches.map((match) => match.routeId)).not.toContain("/_authenticated");
   });
 });
