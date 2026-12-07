@@ -9,6 +9,10 @@ export interface WorkspaceProject {
   clientId?: string;
   createdAt: string;
   updatedAt: string;
+  pages?: string[];
+  requirements?: string;
+  templateId?: string;
+  html?: string;
 }
 
 export interface WorkspaceClient {
@@ -27,6 +31,7 @@ export interface WorkspaceClient {
 export type WorkspaceActivityKind =
   | "project_created"
   | "project_updated"
+  | "project_deleted"
   | "client_created"
   | "backup_imported";
 

@@ -99,7 +99,7 @@ export function Dashboard({ data }: { data: WorkspaceDashboardData }) {
                 <li key={project.id} className="px-5 py-4 sm:px-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <h3 className="truncate font-medium">{project.name}</h3>
+                      <h3 className="truncate font-medium"><Link to="/projetos/$projectId" params={{ projectId: project.id }} className="hover:text-highlight hover:underline">{project.name}</Link></h3>
                       <p className="mt-1 text-sm text-muted-foreground">{project.type}</p>
                     </div>
                     <span className="shrink-0 rounded-full bg-accent px-2.5 py-1 text-xs text-highlight">{projectStatusLabels[project.status]}</span>

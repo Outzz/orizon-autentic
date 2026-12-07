@@ -1,6 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ListChecks, PencilRuler } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ProjectForm } from "@/components/workspace/ProjectForm";
+import { workspaceService } from "@/lib/workspace/service";
+import { projectTemplates, type ProjectInput } from "@/lib/workspace/projects";
 import { privateWorkspaceHead } from "@/lib/workspace/metadata";
 
 export const Route = createFileRoute("/_workspace/projetos/novo")({
@@ -8,6 +13,7 @@ export const Route = createFileRoute("/_workspace/projetos/novo")({
     ...(typeof search["descricao"] === "string"
       ? { descricao: search["descricao"].slice(0, 2000) }
       : {}),
+    ...(typeof search["modelo"] === "string" ? { modelo: search["modelo"] } : {}),
   }),
   head: () => privateWorkspaceHead(
     "Criar projeto | Orizon",
@@ -17,7 +23,21 @@ export const Route = createFileRoute("/_workspace/projetos/novo")({
 });
 
 function NewProjectPage() {
-  const { descricao } = Route.useSearch();
+  const { descricao, modelo } = Route.useSearch();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const template = projectTemplates.find((item) => item.id === modelo) ?? projectTemplates[0];
+  const initial: ProjectInput = {
+    name: "", description: descricao ?? "", type: template.type, status: "draft", templateId: template.id,
+    requirements: "", pages: template.id === "institutional" ? ["Início", "Sobre", "Serviços", "Contato"] : template.id === "landing" ? ["Início", "Benefícios", "Contato"] : template.id === "dashboard" ? ["Resumo", "Projetos", "Atividades"] : ["Início"],
+  };
+
+  async function create(input: ProjectInput) {
+    const project = await workspaceService.createProject(input);
+    await queryClient.invalidateQueries({ queryKey: ["workspace"] });
+    toast.success("Projeto criado e salvo neste navegador.");
+    await navigate({ to: "/projetos/$projectId", params: { projectId: project.id } });
+  }
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
@@ -25,30 +45,8 @@ function NewProjectPage() {
         <Link to="/"><ArrowLeft />Voltar ao dashboard</Link>
       </Button>
       <p className="eyebrow mt-8">Novo projeto</p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Comece pela sua ideia</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">A descrição informada no dashboard já está preservada nesta etapa.</p>
-
-      <section className="glass-card mt-8 p-5 hover:shadow-none sm:p-7" aria-labelledby="idea-title">
-        <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-lg bg-accent text-highlight"><PencilRuler className="h-5 w-5" /></span>
-          <h2 id="idea-title" className="text-xl font-semibold">Sua ideia</h2>
-        </div>
-        {descricao ? (
-          <p className="mt-5 whitespace-pre-wrap rounded-lg border border-border bg-background p-4 text-sm leading-6">{descricao}</p>
-        ) : (
-          <p className="mt-5 rounded-lg border border-dashed border-border bg-background p-4 text-sm text-muted-foreground">Nenhuma descrição informada. Volte ao dashboard para escrever sua ideia.</p>
-        )}
-      </section>
-
-      <section className="glass-card mt-6 p-5 hover:shadow-none sm:p-7" aria-labelledby="next-stage-title">
-        <div className="flex items-start gap-3">
-          <ListChecks className="mt-1 h-5 w-5 shrink-0 text-highlight" />
-          <div>
-            <h2 id="next-stage-title" className="font-semibold">O criador guiado vem na próxima etapa</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">Tipo de projeto, requisitos, personalização visual, páginas e funcionalidades serão configurados aqui. Nenhum projeto é criado antes de esse fluxo estar pronto.</p>
-          </div>
-        </div>
-      </section>
+      <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Criar projeto</h1>
+      <div className="mt-8"><ProjectForm key={modelo ?? "blank"} initial={initial} onSubmit={create} /></div>
     </main>
   );
 }

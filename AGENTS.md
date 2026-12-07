@@ -31,3 +31,5 @@ use the editor.
 
 ## Project rules
 - The private workspace is local-first: keep preferences in LocalStorage and projects/files in IndexedDB behind a replaceable service layer; do not add backend dependencies to these new modules or simulate unavailable AI.
+- Project mutations go through WorkspaceService and commit the project and its activity in one IndexedDB transaction; invalidate workspace queries after success so lists and metrics reflect persisted records.
+- Keep starter HTML deterministic and escaped, with script-free sandboxed previews; editing and exporting HTML is local and never implies automated AI generation or deployment.

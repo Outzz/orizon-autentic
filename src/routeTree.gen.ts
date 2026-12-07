@@ -23,6 +23,7 @@ import { Route as WorkspacePropostasRouteImport } from './routes/_workspace/prop
 import { Route as WorkspaceProspeccaoRouteImport } from './routes/_workspace/prospeccao'
 import { Route as WorkspaceTemplatesRouteImport } from './routes/_workspace/templates'
 import { Route as WorkspaceProjetosIndexRouteImport } from './routes/_workspace/projetos.index'
+import { Route as WorkspaceProjetosProjectIdRouteImport } from './routes/_workspace/projetos.$projectId'
 import { Route as WorkspaceProjetosNovoRouteImport } from './routes/_workspace/projetos.novo'
 
 const WorkspaceRouteRoute = WorkspaceRouteRouteImport.update({
@@ -94,6 +95,12 @@ const WorkspaceProjetosIndexRoute = WorkspaceProjetosIndexRouteImport.update({
   path: '/projetos/',
   getParentRoute: () => WorkspaceRouteRoute,
 } as any)
+const WorkspaceProjetosProjectIdRoute =
+  WorkspaceProjetosProjectIdRouteImport.update({
+    id: '/projetos/$projectId',
+    path: '/projetos/$projectId',
+    getParentRoute: () => WorkspaceRouteRoute,
+  } as any)
 const WorkspaceProjetosNovoRoute = WorkspaceProjetosNovoRouteImport.update({
   id: '/projetos/novo',
   path: '/projetos/novo',
@@ -113,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/propostas': typeof WorkspacePropostasRoute
   '/prospeccao': typeof WorkspaceProspeccaoRoute
   '/templates': typeof WorkspaceTemplatesRoute
+  '/projetos/$projectId': typeof WorkspaceProjetosProjectIdRoute
   '/projetos/novo': typeof WorkspaceProjetosNovoRoute
   '/projetos/': typeof WorkspaceProjetosIndexRoute
 }
@@ -129,6 +137,7 @@ export interface FileRoutesByTo {
   '/prospeccao': typeof WorkspaceProspeccaoRoute
   '/templates': typeof WorkspaceTemplatesRoute
   '/': typeof WorkspaceIndexRoute
+  '/projetos/$projectId': typeof WorkspaceProjetosProjectIdRoute
   '/projetos/novo': typeof WorkspaceProjetosNovoRoute
   '/projetos': typeof WorkspaceProjetosIndexRoute
 }
@@ -147,6 +156,7 @@ export interface FileRoutesById {
   '/_workspace/prospeccao': typeof WorkspaceProspeccaoRoute
   '/_workspace/templates': typeof WorkspaceTemplatesRoute
   '/_workspace/': typeof WorkspaceIndexRoute
+  '/_workspace/projetos/$projectId': typeof WorkspaceProjetosProjectIdRoute
   '/_workspace/projetos/novo': typeof WorkspaceProjetosNovoRoute
   '/_workspace/projetos/': typeof WorkspaceProjetosIndexRoute
 }
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/propostas'
     | '/prospeccao'
     | '/templates'
+    | '/projetos/$projectId'
     | '/projetos/novo'
     | '/projetos/'
   fileRoutesByTo: FileRoutesByTo
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/prospeccao'
     | '/templates'
     | '/'
+    | '/projetos/$projectId'
     | '/projetos/novo'
     | '/projetos'
   id:
@@ -198,6 +210,7 @@ export interface FileRouteTypes {
     | '/_workspace/prospeccao'
     | '/_workspace/templates'
     | '/_workspace/'
+    | '/_workspace/projetos/$projectId'
     | '/_workspace/projetos/novo'
     | '/_workspace/projetos/'
   fileRoutesById: FileRoutesById
@@ -307,6 +320,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceProjetosIndexRouteImport
       parentRoute: typeof WorkspaceRouteRoute
     }
+    '/_workspace/projetos/$projectId': {
+      id: '/_workspace/projetos/$projectId'
+      path: '/projetos/$projectId'
+      fullPath: '/projetos/$projectId'
+      preLoaderRoute: typeof WorkspaceProjetosProjectIdRouteImport
+      parentRoute: typeof WorkspaceRouteRoute
+    }
     '/_workspace/projetos/novo': {
       id: '/_workspace/projetos/novo'
       path: '/projetos/novo'
@@ -329,6 +349,7 @@ interface WorkspaceRouteRouteChildren {
   WorkspaceProspeccaoRoute: typeof WorkspaceProspeccaoRoute
   WorkspaceTemplatesRoute: typeof WorkspaceTemplatesRoute
   WorkspaceIndexRoute: typeof WorkspaceIndexRoute
+  WorkspaceProjetosProjectIdRoute: typeof WorkspaceProjetosProjectIdRoute
   WorkspaceProjetosNovoRoute: typeof WorkspaceProjetosNovoRoute
   WorkspaceProjetosIndexRoute: typeof WorkspaceProjetosIndexRoute
 }
@@ -345,6 +366,7 @@ const WorkspaceRouteRouteChildren: WorkspaceRouteRouteChildren = {
   WorkspaceProspeccaoRoute: WorkspaceProspeccaoRoute,
   WorkspaceTemplatesRoute: WorkspaceTemplatesRoute,
   WorkspaceIndexRoute: WorkspaceIndexRoute,
+  WorkspaceProjetosProjectIdRoute: WorkspaceProjetosProjectIdRoute,
   WorkspaceProjetosNovoRoute: WorkspaceProjetosNovoRoute,
   WorkspaceProjetosIndexRoute: WorkspaceProjetosIndexRoute,
 }

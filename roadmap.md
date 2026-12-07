@@ -19,6 +19,11 @@
 
 ## Escopo atual
 
+- [ ] Tornar a criação real: formulário, gravação local e abertura do projeto.
+- [ ] Permitir listar, pesquisar, editar, duplicar e excluir projetos com confirmação.
+- [ ] Conectar modelos iniciais, prévia HTML, download e histórico às operações reais.
+- [ ] Verificar criação e persistência após recarregar no celular e desktop.
+
 - [x] Manter todos os módulos do painel sem autenticação e sem dependências de backend.
 - [x] Preservar os registros antigos armazenados, sem exibi-los ou aceitar novos pedidos pelo app.
 - [x] Medir cliques no WhatsApp e seleções de tipo de projeto no site institucional.

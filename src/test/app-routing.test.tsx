@@ -36,6 +36,7 @@ describe("App routing", () => {
   it.each([
     "/projetos/novo",
     "/projetos",
+    "/projetos/project-local-id",
     "/templates",
     "/assistente",
     "/clientes",

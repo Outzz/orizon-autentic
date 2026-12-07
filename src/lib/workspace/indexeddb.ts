@@ -61,3 +61,21 @@ export async function loadIndexedDBSnapshot(): Promise<WorkspaceSnapshot> {
     database.close();
   }
 }
+
+export async function writeIndexedDBProject(project: WorkspaceProject | string, activity: WorkspaceActivity): Promise<void> {
+  const database = await openWorkspaceDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(["projects", "activities"], "readwrite");
+      const projects = transaction.objectStore("projects");
+      if (typeof project === "string") projects.delete(project);
+      else projects.put(project);
+      transaction.objectStore("activities").put(activity);
+      transaction.oncomplete = () => resolve();
+      transaction.onabort = () => reject(transaction.error ?? new Error("Não foi possível salvar o projeto. Verifique o espaço disponível no navegador."));
+      transaction.onerror = () => reject(transaction.error ?? new Error("Não foi possível salvar o projeto."));
+    });
+  } finally {
+    database.close();
+  }
+}

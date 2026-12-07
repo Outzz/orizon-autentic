@@ -1,13 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FolderKanban } from "lucide-react";
-import { ModulePage } from "@/components/workspace/ModulePage";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ProjectsList } from "@/components/workspace/ProjectsList";
+import { workspaceProjectsQueryOptions } from "@/lib/workspace/queries";
 import { privateWorkspaceHead } from "@/lib/workspace/metadata";
 
 export const Route = createFileRoute("/_workspace/projetos/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(workspaceProjectsQueryOptions),
   head: () => privateWorkspaceHead("Meus projetos | Orizon", "Projetos criados e organizados na plataforma privada Orizon."),
   component: ProjectsPage,
 });
 
 function ProjectsPage() {
-  return <ModulePage eyebrow="Gestão de projetos" title="Meus projetos" description="Acompanhe seus sites, sistemas e aplicativos em um único lugar." icon={FolderKanban} emptyTitle="Nenhum projeto criado" emptyDescription="A listagem será preenchida pelos projetos gravados no armazenamento local quando o criador de projetos for implementado." />;
+  const { data } = useSuspenseQuery(workspaceProjectsQueryOptions);
+  return <ProjectsList projects={data} />;
 }

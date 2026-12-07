@@ -1,0 +1,19 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, FolderKanban, Plus, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { projectStatusLabels } from "@/lib/workspace/dashboard";
+import type { WorkspaceProject } from "@/lib/workspace/types";
+
+export function ProjectsList({ projects }: { projects: WorkspaceProject[] }) {
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("all");
+  const filtered = projects.filter((project) => (status === "all" || project.status === status) && `${project.name} ${project.description} ${project.type}`.toLocaleLowerCase("pt-BR").includes(search.trim().toLocaleLowerCase("pt-BR")));
+  return <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="flex flex-wrap items-center justify-between gap-4"><div><p className="eyebrow">Área de trabalho</p><h1 className="mt-3 text-3xl font-bold">Meus projetos</h1><p className="mt-2 text-sm text-muted-foreground">{projects.length} {projects.length === 1 ? "projeto salvo" : "projetos salvos"}</p></div><Button asChild><Link to="/projetos/novo"><Plus />Novo projeto</Link></Button></div>
+    <div className="mt-8 flex flex-col gap-3 sm:flex-row"><div className="relative flex-1"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" /><Input aria-label="Buscar projetos" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar por nome, descrição ou tipo" className="pl-9" /></div><Select value={status} onValueChange={setStatus}><SelectTrigger aria-label="Filtrar por status" className="sm:w-56"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Todos os status</SelectItem>{Object.entries(projectStatusLabels).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent></Select></div>
+    {filtered.length ? <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filtered.map((project) => <article key={project.id} className="flex min-w-0 flex-col rounded-lg border border-border bg-card p-5"><div className="flex items-center justify-between gap-3"><FolderKanban className="h-5 w-5 text-highlight" /><span className="rounded-md bg-accent px-2 py-1 text-xs text-highlight">{projectStatusLabels[project.status]}</span></div><h2 className="mt-5 break-words text-lg font-semibold">{project.name}</h2><p className="mt-1 text-xs text-muted-foreground">{project.type}</p><p className="mt-4 line-clamp-3 break-words text-sm text-muted-foreground">{project.description || "Sem descrição"}</p><div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-6"><time className="text-xs text-muted-foreground">{new Date(project.updatedAt).toLocaleDateString("pt-BR")}</time><Button asChild variant="outline" size="sm"><Link to="/projetos/$projectId" params={{ projectId: project.id }}>Abrir projeto<ArrowUpRight /></Link></Button></div></article>)}</div> : <section className="mt-12 flex min-h-64 flex-col items-center justify-center gap-4 text-center"><FolderKanban className="h-10 w-10 text-muted-foreground" /><h2 className="text-lg font-semibold">{projects.length ? "Nenhum projeto encontrado" : "Seu primeiro projeto começa aqui"}</h2>{projects.length ? <Button variant="outline" onClick={() => { setSearch(""); setStatus("all"); }}>Limpar filtros</Button> : <Button asChild><Link to="/projetos/novo"><Plus />Criar projeto</Link></Button>}</section>}
+  </main>;
+}

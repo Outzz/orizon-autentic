@@ -67,7 +67,7 @@ export function WorkspaceSidebar() {
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton
                     asChild
-                    isActive={currentPath === item.url}
+                    isActive={currentPath === item.url || (item.url === "/projetos" && currentPath.startsWith("/projetos/") && currentPath !== "/projetos/novo")}
                     tooltip={item.title}
                     className="h-9"
                   >
