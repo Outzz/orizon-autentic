@@ -8,7 +8,7 @@
 - [x] Fase 2: criar a identidade do ambiente de trabalho, sidebar recolhível e rotas independentes.
 - [x] Fase 3: criar dashboard privado com indicadores, projetos e atividades calculados dos registros locais.
 - [x] Validar visualmente o painel sem login e a transferência da ideia para "Criar projeto".
-- [ ] Fase 4: implementar criador e gerenciamento de projetos.
+- [x] Fase 4: implementar criador e gerenciamento de projetos.
 - [ ] Fase 5: implementar ambiente de desenvolvimento e editor, sem simular IA.
 - [ ] Fase 6: implementar templates e biblioteca de arquivos.
 - [ ] Fase 7: implementar clientes, prospecção e CRM.
@@ -19,10 +19,10 @@
 
 ## Escopo atual
 
-- [ ] Tornar a criação real: formulário, gravação local e abertura do projeto.
-- [ ] Permitir listar, pesquisar, editar, duplicar e excluir projetos com confirmação.
-- [ ] Conectar modelos iniciais, prévia HTML, download e histórico às operações reais.
-- [ ] Verificar criação e persistência após recarregar no celular e desktop.
+- [x] Tornar a criação real: formulário, gravação local e abertura do projeto.
+- [x] Permitir listar, pesquisar, editar, duplicar e excluir projetos com confirmação.
+- [x] Conectar modelos iniciais, prévia HTML, download e histórico às operações reais.
+- [x] Verificar criação e persistência após recarregar no celular e desktop.
 
 - [x] Manter todos os módulos do painel sem autenticação e sem dependências de backend.
 - [x] Preservar os registros antigos armazenados, sem exibi-los ou aceitar novos pedidos pelo app.
